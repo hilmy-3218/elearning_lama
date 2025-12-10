@@ -1,0 +1,481 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html{
+    overflow: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, Segoe UI, Roboto, Arial, sans-serif;
+background: linear-gradient(135deg, rgba(10,32,41,1) 0%, rgba(30,55,89,1) 40%, rgb(24, 20, 60) 100%);
+
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+  color: #e2e8f0;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* === CARD === */
+.auth-card {
+  position: absolute;
+  top: 20%;     /* agak ke atas */
+  left: 18%;     /* agak ke kiri */
+  width: 300px; /* diperkecil dari 380px */
+  padding: 1.8rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.1);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 30;
+}
+
+.auth-card h1 {
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #5eead4;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(94, 234, 212, 0.4);
+}
+
+/* === FORM === */
+label {
+  display: block;
+  margin-bottom: 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+
+label input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+label input:focus {
+  outline: none;
+  border-color: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* === BUTTON === */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+  border: 0;
+  color: #0a0f29;
+  cursor: pointer;
+  margin-top: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.35);
+}
+
+/* === MUTED TEXT === */
+.muted {
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.muted a {
+  color: #5eead4;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.muted a:hover {
+  color: #38bdf8;
+}
+
+/* === ALERTS === */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.alert-error {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.alert-success {
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+/* === FILE UPLOAD === */
+label input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  background: rgba(94, 234, 212, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.custom-file-upload:hover {
+  background: rgba(94, 234, 212, 0.2);
+  transform: translateY(-2px);
+}
+
+.file-chosen {
+  margin-left: .5rem;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* kembali */
+/* === TOMBOL KEMBALI === */
+.btn-back {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #5eead4);
+  color: #0a0f29;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(94, 234, 212, 0.25);
+  transition: all 0.25s ease;
+  z-index: 15;
+}
+
+.btn-back:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(94, 234, 212, 0.35);
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+}
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .fotr{
+        display: none;
+    }
+    .moon{
+        display: none;
+    }
+    .sky{
+        display: none;
+    }
+    .galaxy{
+        display: none;
+    }
+    .fog{
+        display: none;
+    }
+  .auth-card {
+    position: relative;       /* biar tidak menumpuk di pojok */
+    top: auto;
+    left: auto;
+    width: 90%;               /* hampir penuh layar */
+    max-width: 360px;
+    margin: 4rem auto 0;      /* biar ke tengah */
+    padding: 1.5rem;
+  }
+
+  .btn-back {
+    position: fixed;          /* tetap di atas saat scroll */
+    top: 15px;
+    right: 15px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    z-index: 1000;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    width: 92%;
+    margin-top: 3rem;
+    padding: 1.2rem;
+    border-radius: 14px;
+  }
+
+  .btn-back {
+    top: 12px;
+    right: 12px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+/* animasi */
+/* pelampung */
+.boat {
+  position: relative;
+  bottom: -6.5em;
+  animation: bob 3s infinite ease-in-out;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 10em;
+  z-index: 2;
+}
+
+@keyframes bob {
+  0%, 100% {
+    transform: translateY(-20px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(15px) rotate(2deg);
+  }
+}
+
+.boat img {
+  width: 400px;
+  height: auto;
+}
+/* kabut */
+.fog {
+  position: absolute;
+  bottom: 40px;
+  left: -150%;               /* mulai dari luar layar */
+  width: 300%;
+  height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;       /* biar ga ganggu klik */
+  z-index: 20;               /* di atas ombak, tapi masih di bawah kapal/buoy */
+  filter: blur(20px);
+}
+
+/* Layer kabut berbeda */
+.fog1 {
+  opacity: 0.35;
+  animation: fogMove 120s linear infinite;
+}
+.fog2 {
+  bottom: 70px;
+  opacity: 0.25;
+  animation: fogMove 180s linear infinite reverse;
+}
+.fog3 {
+  bottom: 100px;
+  opacity: 0.15;
+  animation: fogMove 240s linear infinite;
+  filter: blur(35px);         /* lebih lembut */
+}
+
+/* Animasi kabut bergerak */
+@keyframes fogMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); }
+}
+   /* bintang */
+    .galaxy {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none; /* biar tidak ganggu klik konten */
+  }
+
+  /* Bintang kecil (twinkle) */
+  .twinkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: blink 2s infinite ease-in-out;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+  
+  /* Shooting star */
+  .shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(-45deg, white, rgba(255,255,255,0));
+    opacity: 0.9;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 6px white);
+    transform: rotate(45deg);
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translate(0,0) rotate(45deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-700px,700px) rotate(45deg);
+      opacity: 0;
+    }
+  }
+  
+/* awan */
+   .sky {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .cloud {
+      position: absolute;
+      top: var(--y, 10%);
+      left: -30vw;
+      width: var(--s, 300px);
+      height: auto;
+      opacity: var(--o, 0.9);
+      animation: moveCloud linear var(--dur, 90s) infinite;
+      z-index: 5;
+    }
+    .cloud svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cloud svg path {
+      fill: url(#grad); /* gradient gelap */
+    }
+    @keyframes moveCloud {
+      from { transform: translateX(0); }
+      to   { transform: translateX(200vw); }
+    }
+/* Bulan bercahaya di pojok kanan atas */
+.moon {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle at 30% 30%, #fff, #ddd, #bbb);
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 20px 8px rgba(255, 255, 200, 0.3),
+              0 0 40px 15px rgba(255, 255, 180, 0.2);
+  animation: glow 6s ease-in-out infinite alternate;
+}
+
+/* Efek bopeng bulan */
+.moon::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 25%;
+  width: 20px;
+  height: 20px;
+  background: rgba(200,200,200,0.4);
+  border-radius: 50%;
+  box-shadow: 
+    25px 10px 0 rgba(180,180,180,0.35),
+    -15px -5px 0 rgba(170,170,170,0.3),
+    10px 25px 0 rgba(190,190,190,0.35);
+}
+
+/* Animasi glow bulan */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px 8px rgba(255, 255, 200, 0.3),
+                0 0 40px 15px rgba(255, 255, 180, 0.2);
+  }
+  to {
+    box-shadow: 0 0 30px 12px rgba(255, 255, 220, 0.4),
+                0 0 60px 20px rgba(255, 255, 200, 0.25);
+  }
+}
+.fotr .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    background: url(../images/wave.png);
+    background-size: 1000px 100px;
+}
+.fotr .wave.wave1 {
+    animation: animateWave 30s linear infinite;
+    z-index: 1000;
+    opacity: 1;
+    animation-delay: 0s;
+    bottom: 0;
+}
+.fotr .wave.wave2 {
+    animation: animateWave 15s linear infinite;
+    z-index: 999;
+    opacity: 0.5;
+    animation-delay: 5s;
+    bottom: 10px;
+}
+.fotr .wave.wave3 {
+    animation: animateWave2 30s linear infinite;
+    z-index: 998;
+    opacity: 0.2;
+    animation-delay: -2s;
+    bottom: 15px;
+}
+.fotr .wave.wave4 {
+    animation: animateWave2 5s linear infinite;
+    z-index: 997;
+    opacity: 0.7;
+    animation-delay: -5s;
+    bottom: 20px;
+}
+
+@keyframes animateWave {
+    0% {
+        background-position-x: 0;
+    }
+    100% {
+        background-position-x: 1000px;
+    }
+}
+@keyframes animateWave2 {
+    0% {
+        background-position-x: 0;
+    }
+    100% {
+        background-position-x: -1000px;
+    }
+  }

@@ -1,0 +1,441 @@
+  /* ===== RESET & GLOBAL STYLE ===== */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: #202123;
+    color: #fff;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    color: #22d8f8;
+    font-weight: 600;
+  }
+
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e5e7eb;
+    margin: 25px 0;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 25px;
+    z-index: 100;
+      backdrop-filter: blur(20px) saturate(180%); 
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  background: rgba(255, 255, 255, 0.08); 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); 
+  }
+
+  nav h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+
+  nav button {
+    background: #3b82f6;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-size: 14px;
+  }
+
+
+  /* ===== CONTAINER ===== */
+  .container {
+    margin-top: 90px;
+    padding: 25px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+ /* Gaya glass untuk select */
+.glass-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 100%;
+  margin-bottom: 35px;
+  padding: 12px 16px;
+  padding-right: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.03);
+  transition: all 0.15s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='12' viewBox='0 0 18 12'%3E%3Cpath fill='rgba(255,255,255,0.6)' d='M9 12L0 0h18z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px 12px;
+}
+
+/* Hover & Focus */
+.glass-select:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+.glass-select:focus {
+  outline: none;
+  border-color: rgba(255,255,255,0.28);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 3px rgba(255,255,255,0.04);
+  transform: translateY(-1px);
+}
+
+/* Teks dan warna option */
+.glass-select option {
+  color: #fff;
+  background: #2c3e50;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .glass-select {
+    font-size: 14px;
+    padding: 10px 14px;
+    padding-right: 40px;
+    border-radius: 12px;
+  }
+}
+
+
+/* Responsif untuk layar kecil (HP) */
+@media (max-width: 480px) {
+  select {
+    font-size: 13px;
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+}
+
+  /* ===== MATERI SECTION ===== */
+  .materi {
+    border-radius: 12px;
+    padding: 30px;
+    display: none;
+    animation: fadeIn 0.4s ease;
+      backdrop-filter: blur(20px) saturate(180%); 
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  background: rgba(255, 255, 255, 0.08); 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); 
+  }
+
+  .materi h2 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    border-left: 5px solid #1e6a8a;
+    padding-left: 10px;
+  }
+
+  .materi h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  .materi h4 {
+    font-size: 16px;
+    margin-top: 12px;
+  }
+
+  .materi p {
+    margin-bottom: 12px;
+    text-align: justify;
+    font-size: 15px;
+  }
+
+  .materi ul li {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+/* ===== QUIZ SECTION KEREN ===== */
+/* ===== QUIZ SECTION KEREN ===== */
+.quiz-section {
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #2c3e50;
+}
+
+.quiz-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+
+.quiz-section .question h4 {
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.quiz-section label {
+  display: block;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+    backdrop-filter: blur(20px) saturate(180%); 
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  background: rgba(255, 255, 255, 0.08); 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); 
+}
+
+.quiz-section label:hover {
+  background: #223a70;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59,130,246,0.2);
+}
+
+.quiz-section input[type="radio"]:checked + label {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+}
+
+.quiz-section button {
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.quiz-section button:hover {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.result {
+  margin-top: 20px;
+  padding: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    nav h1 { font-size: 16px; }
+    nav { padding: 10px 18px; }
+    .container { padding: 18px; }
+    .materi, .quiz { padding: 20px; }
+    .quiz-btn, .submit-btn { width: 100%; }
+    h2 { font-size: 20px; }
+    h3 { font-size: 16px; }
+    p, li { font-size: 14px; }
+    
+  }
+         /* === STYLE GAMBAR UNTUK MATERI === */
+img {
+  display: block;
+  width: 100%;
+  max-width: 300px; /* batas maksimal lebar gambar */
+  height: auto;
+  border-radius: 12px;
+  margin: 15px auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+img:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* === KETERANGAN GAMBAR === */
+.caption {
+  text-align: center;
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  img {
+    max-width: 90%;
+    border-radius: 10px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+}
+
+/* tombol dark mode */
+/* Button Styling */
+.theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 25px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+/* icon */
+.theme-btn .icon {
+  font-size: 18px;
+  transition: transform 0.4s ease;
+}
+
+/* Light mode button style */
+.light-mode .theme-btn {
+  background: rgba(0, 0, 0, 0.1);
+  color: #1f2937;
+}
+
+/* Add hover effect */
+.theme-btn:hover {
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.8);
+}
+.light-mode .theme-btn .icon {
+  transform: rotate(180deg);
+}
+/* ===== LIGHT MODE ===== */
+/* Tambahkan transisi global untuk smooth effect */
+body, 
+.quiz-section, 
+.quiz-section label, 
+.quiz-section button, 
+.result, 
+.materi, 
+nav,
+h1, h2, h3, h4 {
+  transition: all 0.4s ease-in-out;
+}
+
+/* Light Mode */
+.light-mode {
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+.light-mode h1, .light-mode h2, .light-mode h3, .light-mode h4 {
+  color: #1e40af;
+}
+
+.light-mode nav {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .glass-select {
+  color: #1f2937;
+}
+
+.light-mode .materi,
+.light-mode .quiz-section,
+.light-mode label {
+  background: rgba(255, 255, 255, 0.6);
+  color: #111;
+}
+
+.light-mode .quiz-section input[type="radio"]:checked + label {
+  background: #1d4ed8;
+}
+
+/* Light Mode untuk Quiz Section */
+.light-mode .quiz-section {
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.light-mode .quiz-section .question h4 {
+  color: #1e40af;
+}
+
+.light-mode .quiz-section label {
+  background: rgba(255, 255, 255, 0.6);
+  color: #1f2937;
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.light-mode .quiz-section label:hover {
+  background: #e0e7ff;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.2);
+}
+
+.light-mode .quiz-section input[type="radio"]:checked + label {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #2563eb;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.light-mode .quiz-section button {
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+}
+
+.light-mode .quiz-section button:hover {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+}
+
+.light-mode .result {
+  background-color: #d1fae5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}

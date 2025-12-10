@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #0a0f29, #12224c, #1b305c);
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+  color: #e2e8f0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* === CARD === */
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2.2rem;
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(94, 234, 212, 0.1);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  animation: fadeInUp 0.8s ease;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-card h1 {
+  margin-bottom: 1.2rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #5eead4;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(94, 234, 212, 0.4);
+}
+
+/* === FORM === */
+label {
+  display: block;
+  margin-bottom: 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: #e2e8f0;
+}
+/* === SELECT "SEBAGAI" === */
+label select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+  appearance: none;
+  cursor: pointer;
+  font-family: inherit;
+  background-image: linear-gradient(45deg, transparent 50%, #5eead4 50%), 
+                    linear-gradient(135deg, #5eead4 50%, transparent 50%);
+  background-position: calc(100% - 20px) center, calc(100% - 15px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+label select:focus {
+  outline: none;
+  border-color: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+label select:hover {
+  border-color: rgba(94, 234, 212, 0.4);
+}
+label select option {
+  color: #000;
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 600px) {
+  label select {
+    font-size: 0.9rem;
+    padding: 0.65rem 0.9rem;
+  }
+}
+
+label input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid rgba(94, 234, 212, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+label input:focus {
+  outline: none;
+  border-color: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.3);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* === BUTTON === */
+.btn {
+  display: inline-block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #5eead4, #38bdf8);
+  border: 0;
+  color: #0a0f29;
+  cursor: pointer;
+  margin-top: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(94, 234, 212, 0.35);
+}
+
+/* === MUTED TEXT === */
+.muted {
+  color: rgba(226, 232, 240, 0.7);
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+.muted a {
+  color: #5eead4;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.muted a:hover {
+  color: #38bdf8;
+}
+
+/* === ALERTS === */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.alert-error {
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+}
+
+.alert-success {
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+/* === FILE UPLOAD === */
+label input[type="file"] {
+  display: none;
+}
+
+.custom-file-upload {
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  background: rgba(94, 234, 212, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.custom-file-upload:hover {
+  background: rgba(94, 234, 212, 0.2);
+  transform: translateY(-2px);
+}
+
+.file-chosen {
+  margin-left: .5rem;
+  font-size: 0.85rem;
+  color: rgba(226, 232, 240, 0.8);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

@@ -1,0 +1,343 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: #2c3e50;
+    color: #fff;
+    line-height: 1.6;
+    /* Tambahkan padding-bottom pada body agar konten tidak tertutup fixed footer */
+    padding-bottom: 80px; /* Sesuaikan ini jika footer Anda lebih tebal */
+}
+a { text-decoration: none; color: inherit; }
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 15px;
+}
+.navbar .back-btn {
+  text-decoration: none;
+  color: white;
+  background: #3b82f6;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-right: 20px;
+  transition: background 0.3s ease;
+}
+
+.navbar .back-btn:hover {
+  background: #2563eb;
+}
+/* Hapus gaya .new-comment lama karena sekarang menggunakan fixed footer */
+.new-comment {
+    display: none;
+}
+.new-comment textarea:focus {
+    border-color: #4a90e2;
+    outline: none;
+}
+
+/* --- GAYA UNTUK FIXED FOOTER KOMENTAR BARU --- */
+.comment-fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    padding: 12px 0;
+    z-index: 1000;
+    color: #fff; /* teks jadi putih agar kontras */
+}
+
+.comment-footer-inner {
+    max-width: 80%;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.comment-fixed-footer form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.comment-fixed-footer textarea {
+    flex-grow: 1;
+    min-height: 40px;
+    max-height: 150px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    resize: vertical;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.comment-fixed-footer textarea::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.comment-fixed-footer textarea:focus {
+    border-color: #4a90e2;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+
+.comment-fixed-footer .btn-primary {
+    background: linear-gradient(90deg, #4a90e2, #7b61ff);
+    color: #fff;
+    padding: 10px 18px;
+    min-width: 80px;
+    height: 42px;
+    margin-bottom: 2px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.25s ease;
+}
+
+.comment-fixed-footer .btn-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.komentar {
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    border-left: 4px solid #4a90e2;
+    transition: 0.3s ease;
+}
+.komentar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+}
+
+.avatar-img, .avatar-fallback {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    flex-shrink: 0;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: linear-gradient(135deg, #7b61ff, #4a90e2);
+    box-shadow: 0 0 8px rgba(74, 144, 226, 0.4);
+}
+.avatar-img { object-fit: cover; }
+
+.komentar-content {
+    flex: 1;
+    color: #f5f5f5;
+}
+
+.komentar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.komentar-header {
+    font-weight: 600;
+    color: #00bcd4;
+    font-size: 15px;
+}
+
+.komentar-time {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.komentar-text {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #e0e0e0;
+    white-space: pre-wrap;
+    line-height: 1.5;
+}
+
+.komentar-actions {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: 0.25s ease;
+    backdrop-filter: blur(10px);
+}
+.action-btn:hover {
+    background: linear-gradient(90deg, #4a90e2, #7b61ff);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+.delete-btn:hover {
+    background: #e74c3c;
+    border-color: #e74c3c;
+}
+.report-btn:hover {
+    background: #f39c12;
+    border-color: #f39c12;
+}
+.reported-note {
+    font-size: 13px;
+    color: #27ae60;
+    font-weight: 500;
+}
+
+.reply-form {
+    margin-top: 10px;
+    padding-left: 15px;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    animation: fadeIn 0.3s ease;
+}
+.reply-form textarea {
+    width: 100%;
+    min-height: 65px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    backdrop-filter: blur(10px);
+}
+.reply-form textarea:focus {
+    border-color: #7b61ff;
+    background: rgba(255, 255, 255, 0.15);
+    outline: none;
+}
+.reply-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+    gap: 8px;
+}
+.btn-send, .btn-cancel {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+.btn-send {
+    background: linear-gradient(90deg, #4a90e2, #7b61ff);
+    color: #fff;
+}
+.btn-send:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+.btn-cancel {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+}
+.btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* tombol di kiri */
+  padding: 12px 20px;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+    backdrop-filter: blur(20px) saturate(180%); /* blur + saturasi lebih hidup */
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.2); /* border tipis untuk efek glass */
+  background: rgba(255, 255, 255, 0.08); /* transparan */
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); /* shadow lebih dramatis */
+}
+/* --- Penyesuaian Responsif: Nama dan Tanggal Bersebelahan dengan Gambar Profil --- */
+@media (max-width: 600px) {
+      .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 15px;
+  }
+    .navbar .back-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-right: 0;
+  }
+    /* Pastikan elemen komentar utama tetap dalam baris */
+    .komentar {
+        flex-direction: row; 
+        align-items: flex-start;
+    }
+    .comment-footer-inner{
+        max-width: 95%;
+    }
+    
+    /* Konten komentar (nama, waktu, teks) mengambil sisa ruang */
+    .komentar-content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    
+    /* Kepala komentar: Nama dan Tanggal Bersebelahan */
+    .komentar-head {
+        display: flex;
+        flex-direction: row; /* Pastikan dalam baris */
+        justify-content: space-between; /* Dorong nama ke kiri dan waktu ke kanan */
+        align-items: center;
+        width: 100%;
+    }
+
+    .komentar-text {
+        margin-top: 5px; 
+    }
+    
+    /* Sedikit penyesuaian pada footer untuk layar kecil */
+    .comment-fixed-footer .btn-primary {
+        padding: 8px 14px;
+        font-size: 13px;
+        height: 38px;
+    }
+    .comment-fixed-footer textarea {
+        font-size: 13px;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

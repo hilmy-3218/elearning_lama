@@ -1,0 +1,184 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #2c3e50;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+}
+
+/* -------------------- CONTAINER -------------------- */
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 25px;
+
+  /* Efek glass */
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* -------------------- JUDUL -------------------- */
+h1 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 25px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+h2 {
+  color: #fff;
+  margin-top: 35px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #00bcd4;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+/* -------------------- TOMBOL KEMBALI -------------------- */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 18px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(90deg, #00bcd4, #4a90e2);
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.back-btn:hover {
+  background: linear-gradient(90deg, #4a90e2, #00bcd4);
+  transform: translateY(-2px);
+}
+
+/* -------------------- FORM -------------------- */
+form {
+  margin-bottom: 20px;
+}
+
+form textarea,
+form input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 15px;
+  margin-bottom: 12px;
+  transition: border 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+form textarea:focus,
+form input[type="file"]:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 8px rgba(0, 188, 212, 0.4);
+  outline: none;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+form button {
+  background: linear-gradient(90deg, #00bcd4, #4a90e2);
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+form button:hover {
+  background: linear-gradient(90deg, #4a90e2, #00bcd4);
+  transform: translateY(-2px);
+}
+
+/* -------------------- BAGIAN UJIAN -------------------- */
+.ujian-wrapper {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Kolom kiri dan kanan */
+.ujian-left {
+  flex: 1 1 48%;
+}
+.ujian-right {
+  flex: 1 1 48%;
+}
+
+/* Item ujian */
+.ujian-item {
+  backdrop-filter: blur(15px) saturate(160%);
+  -webkit-backdrop-filter: blur(15px) saturate(160%);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border-left: 5px solid #00bcd4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: 0.3s;
+}
+.ujian-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* Meta dan teks */
+.ujian-meta {
+  font-size: 13px;
+  color: #dcdcdc;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ujian-teks {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+/* Tombol hapus */
+.delete-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+.delete-btn:hover {
+  background: #c0392b;
+  transform: scale(1.05);
+}
+
+/* Link download */
+a.download-link {
+  color: #00bcd4;
+  font-weight: 500;
+  text-decoration: none;
+  margin-right: 12px;
+}
+a.download-link:hover {
+  text-decoration: underline;
+}
+
+/* -------------------- RESPONSIVE -------------------- */
+@media (max-width: 900px) {
+  .ujian-wrapper {
+    flex-direction: column;
+  }
+  .ujian-left, .ujian-right {
+    flex: 1 1 100%;
+  }
+}

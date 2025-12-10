@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Text Animation</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #111;
+      font-family: Poppins, sans-serif;
+      overflow: hidden;
+    }
+
+    .water {
+      position: relative;
+    }
+
+    h2 {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-weight: 700;
+      font-size: 4em;
+    }
+
+    h2:nth-child(1) {
+      color: transparent;
+      -webkit-text-stroke: 2px #03a9f4;
+    }
+
+    h2:nth-child(2) {
+      color: #03a9f4;
+      animation: wave 5s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0% {
+        clip-path: polygon(0% 60%, 10% 55%, 20% 58%, 30% 62%, 40% 65%, 50% 63%, 60% 58%, 70% 55%, 80% 57%, 90% 59%, 100% 60%, 100% 100%, 0% 100%);
+      }
+      50% {
+        clip-path: polygon(0% 62%, 10% 66%, 20% 64%, 30% 60%, 40% 55%, 50% 53%, 60% 56%, 70% 62%, 80% 67%, 90% 64%, 100% 62%, 100% 100%, 0% 100%);
+      }
+      100% {
+        clip-path: polygon(0% 60%, 10% 55%, 20% 58%, 30% 62%, 40% 65%, 50% 63%, 60% 58%, 70% 55%, 80% 57%, 90% 59%, 100% 60%, 100% 100%, 0% 100%);
+      }
+    }
+  </style>
+</head>
+<body>
+    <h2>Web Elearning SMK</h2>
+    <h2>Web Elearning SMK</h2>
+</body>
+</html>
